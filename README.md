@@ -10,7 +10,7 @@ Change the probability of heads, sequence length and tolerance in bits per toss.
 
 Type **sees** or use the example button. The encoder emits **101** and defers one bit. Finish to get **101011**, or type another **e** to see how the deferred bit is resolved. The arrow controls step through individual operations.
 
-Use `https://vikrampawar.com/viz/arithmetic-coding/#embed` as the iframe source to display just the encoder. Omit the fragment for the full page.
+Use `https://vikrampawar.com/viz/arithmetic-coding/?embed=1` for the encoder alone. The page also detects iframes automatically. Open the plain URL in a separate tab for the full page.
 
 The three-letter model assigns 60%, 30% and 10% to *e*, *s* and *t*. The alternative model encodes UTF-8 bytes using counts from Jane Austen’s *Emma* in the [NLTK Gutenberg corpus](https://github.com/nltk/nltk_data/blob/5f09e470fe339e1a119dd174ca284129a3c7a5bb/packages/corpora/gutenberg.zip), with one added to each byte count. Both use 32-bit interval endpoints. Decoding assumes the model and message length are known.
 
