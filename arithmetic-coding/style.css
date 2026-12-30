@@ -1,4 +1,7 @@
 body{max-width:780px}
+/* The notebook links to #embed. Keep the standalone page unchanged. */
+#embed:target{width:100%;max-width:none;background:transparent}
+#embed:target > nav,#embed:target > footer,#embed:target > main > h1{display:none}
 h1{margin-bottom:24px}
 article{background:#fffefa;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .row{display:flex;align-items:center;gap:8px}
