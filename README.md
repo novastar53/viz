@@ -8,9 +8,9 @@ Change the probability of heads, sequence length and tolerance in bits per toss.
 
 ## [Arithmetic coding](https://vikrampawar.com/viz/arithmetic-coding/)
 
-Type **sees** or use the example button. The encoder emits **101** and defers one bit. Finish to get **101011**, or type another **e** to see how the deferred bit is resolved. The arrow controls step through individual operations.
+Replay **sees** one character at a time. Select a row to see how that character changed the interval. After the last **s**, the encoder has written **101** and deferred one bit. Finish to get **101011**, or append **e** to resolve the deferred bit.
 
-The three-letter model assigns 60%, 30% and 10% to *e*, *s* and *t*. The alternative model encodes UTF-8 bytes using counts from Jane Austen’s *Emma* in the [NLTK Gutenberg corpus](https://github.com/nltk/nltk_data/blob/5f09e470fe339e1a119dd174ca284129a3c7a5bb/packages/corpora/gutenberg.zip), with one added to each byte count. Both use 32-bit interval endpoints. Decoding assumes the model and message length are known.
+The three-letter model assigns 60%, 30% and 10% to *e*, *s* and *t*. Entering another character switches the entire message to **Any text**. This adaptive model starts all 256 UTF-8 byte values at weight 1 and adds 16 to a byte’s weight after each occurrence. Decoding requires the same model and the number of symbols (bytes in adaptive mode). Both models use a 32-bit coding range.
 
 ## Run locally
 
