@@ -1,6 +1,12 @@
 # AI visualizations
 
-[Open the arithmetic coding visualization](https://vikrampawar.com/viz/)
+[Browse the gallery](https://vikrampawar.com/viz/)
+
+## [The typical set](https://vikrampawar.com/viz/typical-set/)
+
+Change the probability of heads, sequence length and tolerance in bits per toss. The highlighted region contains all head counts whose information per toss differs from the coin’s entropy by at most the tolerance. For each head count, compare its share of all possible sequences with its probability under the chosen bias. The charts use binomial weights calculated from the mode outwards, without random sampling.
+
+## [Arithmetic coding](https://vikrampawar.com/viz/arithmetic-coding/)
 
 Type **sees** or use the example button. The encoder emits **101** and defers one bit. Finish to get **101011**, or type another **e** to see how the deferred bit is resolved. The arrow controls step through individual operations.
 
@@ -8,7 +14,7 @@ The three-letter model assigns 60%, 30% and 10% to *e*, *s* and *t*. The alterna
 
 ## Run locally
 
-Open `index.html` in a browser. All calculations run locally. The input accepts up to 4,096 UTF-16 code units to keep the animation history manageable.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory and open http://127.0.0.1:8000/. All calculations run locally. The encoder input accepts up to 4,096 UTF-16 code units to keep the animation history manageable.
 
 ## Publishing
 

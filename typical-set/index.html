@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The typical set · AI visualizations · Vikram Pawar</title>
+  <meta name="description" content="Explore how the typical set of a biased coin changes with the number of tosses, the probability of heads and the tolerance.">
+  <link rel="canonical" href="https://vikrampawar.com/viz/typical-set/">
+  <link rel="icon" href="../interval.svg">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="typical.js"></script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="brand" href="../"><img alt="" width="32" height="32" src="../interval.svg">All visualizations</a>
+  <a href="https://vikrampawar.com/">Vikram Pawar</a>
+  <a href="https://github.com/novastar53/viz">GitHub ↗</a>
+</nav>
+<main>
+  <h1>The typical set</h1>
+  <p class="lead">How can a tiny fraction of all possible sequences account for almost all the probability?</p>
+  <noscript>Enable JavaScript to explore the distributions.</noscript>
+  <div class="explorer">
+    <section class="controls" aria-label="Coin settings">
+      <div class="row">
+        <label for="bias">Probability of heads</label><output for="bias" id="prob"></output>
+      </div>
+      <input id="bias" type="range" value="80" min="0" max="100">
+      <div class="row">
+        <label for="n">Number of tosses</label><output for="n" id="length"></output>
+      </div>
+      <input id="n" type="range" value="100" min="1" max="1000">
+      <div class="presets" aria-label="Toss counts">
+        <button data-n="10">10</button><button data-n="100">100</button><button data-n="1000">1,000</button>
+      </div>
+      <div class="row">
+        <label for="eps">Tolerance (ε)</label><output for="eps" id="tolerance"></output>
+      </div>
+      <input id="eps" type="range" value="10" min="0" max="50">
+      <div class="actions">
+        <button id="fair">Try a fair coin</button>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+    <section class="plots" aria-label="Distributions by number of heads">
+      <div id="band" aria-live="polite"></div>
+      <div class="row"><h2>Share of sequences</h2><output id="fraction"></output></div>
+      <canvas id="counts" role="img"></canvas>
+      <div class="row"><h2>Share of probability</h2><output id="mass"></output></div>
+      <canvas id="chances" role="img"></canvas>
+      <div class="axis">Number of heads</div>
+      <div class="inspect">
+        <label for="k">Inspect a head count</label>
+        <input id="k" type="range" min="0" max="100" value="80">
+        <span id="headCount"></span>
+      </div>
+      <div id="detail" aria-live="polite"></div>
+    </section>
+    <aside>
+      <h2>Try it</h2>
+      <p>Start with an 80% chance of heads. Increase the number of tosses from 10 to 1,000. The blue peak stays near halfway. The green peak follows the coin’s bias. What happens when the coin is fair?</p>
+    </aside>
+  </div>
+  <section class="guide">
+    <div>
+      <h2>What counts as typical?</h2>
+      <p>We toss the same coin independently each time. A sequence is typical if its information per toss is within ε bits of the coin’s entropy. The shaded band marks the head counts that pass this test.</p>
+      <p id="criterion"></p>
+    </div>
+    <div>
+      <h2>Why two charts?</h2>
+      <p>The first counts every possible sequence once. The second weights each sequence by its probability. Both group sequences by the number of heads. Each chart scales to its own tallest bar.</p>
+      <p>Try 10 tosses with a fair coin. There’s just one way to get 10 heads, but 252 ways to get five. Now change the bias and inspect the same counts.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>© Vikram Pawar</span>
+  <a href="https://blog.vikrampawar.com/how-efficiently-can-we-represent-information.html#typical-sets">Read about typical sets ↗</a>
+</footer>
+</body>
+</html>

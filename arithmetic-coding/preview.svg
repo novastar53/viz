@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 260">
+  <rect width="540" height="260" fill="#edf2f4"/>
+  <g transform="translate(60 36)">
+    <path d="M252 36H378L420 76H0Z" fill="#e6cfb9"/>
+    <path d="M0 112H252L420 152H0Z" fill="#bfd6e2"/>
+    <g id="row" font-family="Georgia,serif" font-size="25" text-anchor="middle" fill="#284557">
+      <rect width="250" height="36" rx="3" fill="#bfd6e2"/>
+      <rect x="252" width="124" height="36" rx="3" fill="#e6cfb9"/>
+      <rect x="378" width="42" height="36" rx="3" fill="#b4d4c7"/>
+      <text x="125" y="25">e</text><text x="314" y="25">s</text><text x="399" y="25">t</text>
+    </g>
+    <use href="#row" y="76"/><use href="#row" y="152"/>
+    <g font-family="Georgia,serif" font-size="25" fill="white" text-anchor="middle">
+      <rect x="252" width="124" height="36" rx="3" fill="#ae5429"/><text x="314" y="25">s</text>
+      <g id="choice"><rect y="76" width="250" height="36" rx="3" fill="#32678c"/><text x="125" y="101">e</text></g>
+      <use href="#choice" y="76"/>
+    </g>
+  </g>
+</svg>

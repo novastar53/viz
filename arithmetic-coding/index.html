@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arithmetic coding · AI visualizations · Vikram Pawar</title>
+  <meta name="description" content="Type a message and watch an arithmetic encoder turn it into bits. Step through each subdivision, rescaling and deferred bit.">
+  <link rel="canonical" href="https://vikrampawar.com/viz/arithmetic-coding/">
+  <link rel="icon" href="../interval.svg">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="encoder.js"></script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="brand" href="../"><img alt="" width="32" height="32" src="../interval.svg">All visualizations</a>
+  <a href="https://vikrampawar.com/">Vikram Pawar</a>
+  <a href="https://github.com/novastar53/viz">GitHub ↗</a>
+</nav>
+<main id="arithmetic-coding">
+  <h1>Arithmetic coding</h1>
+  <p class="lead">Type a message to see how an arithmetic encoder turns probabilities into bits.</p>
+  <noscript>This interactive encoder requires JavaScript.</noscript>
+  <div class="workspace">
+<article aria-label="Interactive arithmetic encoder">
+<header>
+  <div class="row split"><label for="message">Message</label>
+    <select id="model" aria-label="Probability model">
+      <option value="three">Three letters · e, s, t</option><option value="book">Any text · Emma</option>
+    </select>
+  </div>
+  <div class="row entry">
+    <input id="message" placeholder="Type e, s or t" autocomplete="off" maxlength="4096" autocapitalize="none" spellcheck="false" aria-describedby="description">
+    <button id="finish" disabled>Finish</button>
+  </div>
+  <div class="row split quick">
+    <div class="row" id="keys">
+      <button data-letter="e">e<small>60%</small></button>
+      <button data-letter="s">s<small>30%</small></button>
+      <button data-letter="t">t<small>10%</small></button>
+    </div>
+    <span id="modelHint" hidden>UTF-8 bytes · Emma</span>
+    <div class="row"><button id="sample">Try sees</button><button id="reset">Reset</button></div>
+  </div>
+</header>
+<section aria-label="Interval updates">
+  <div class="row split">
+    <div id="step"></div>
+    <div class="row controls">
+      <button id="back" title="Previous operation" aria-label="Previous operation"><svg viewBox="0 0 20 20"><path d="M5 4V16M15 4L7 10L15 16Z"/></svg></button>
+      <button id="play" aria-label="Play"><svg viewBox="0 0 20 20"><path id="icon"/></svg></button>
+      <button id="next" title="Next operation" aria-label="Next operation"><svg viewBox="0 0 20 20"><path d="M15 4V16M5 4L13 10L5 16Z"/></svg></button>
+      <select id="speed" aria-label="Animation speed">
+        <option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="0">Instant</option>
+      </select>
+    </div>
+  </div>
+  <div class="row split range">Before <output id="before"></output></div>
+  <canvas height="146" role="img" aria-label="Arithmetic interval before and after this operation, on a scale from zero to one"></canvas>
+  <div class="row split range after">After <output id="after"></output></div>
+  <p id="description" aria-live="polite"></p>
+</section>
+<div class="result">
+  <div class="row split">
+    <div class="label"><span id="label">Bits emitted</span><span id="count"></span></div>
+    <div class="label">Deferred <output id="pending">0</output></div>
+  </div>
+  <output id="bits" aria-label="Binary digits"></output>
+</div>
+</article>
+<aside aria-label="Guide to the encoder">
+  <h2>Reading the interval</h2>
+  <p>We start with the interval from 0 to 1. Each letter picks a smaller interval. The more likely the letter, the larger its share.</p>
+  <p>If the whole interval lies below 0.5, the first digit after the binary point must be 0. If it lies in the upper half, the digit must be 1. We can write that bit and stretch the chosen half back to full width.</p>
+  <div class="rule" data-rule="lower">
+    <div class="strip" aria-hidden="true"><i></i></div>
+    <div><strong>Lower half</strong><span>Write 0</span></div>
+  </div>
+  <div class="rule" data-rule="upper">
+    <div class="strip" aria-hidden="true"><i></i></div>
+    <div><strong>Upper half</strong><span>Write 1</span></div>
+  </div>
+  <div class="rule" data-rule="middle">
+    <div class="strip" aria-hidden="true"><i></i></div>
+    <div><strong>Middle half</strong><span>Defer one bit</span></div>
+  </div>
+  <p>If the interval still crosses the midpoint but fits in the middle half, every number starts with 01 or 10. We can set the second bit aside because it must be the opposite of the first.</p>
+  <p><strong>Try <em>sees</em>.</strong> We’ve written 101 and deferred one bit. Type another <em>e</em> to resolve it, or choose <strong>Finish</strong> to complete the code.</p>
+</aside>
+  </div>
+</main>
+<footer>
+  <span>© Vikram Pawar</span>
+  <a href="https://blog.vikrampawar.com/how-efficiently-can-we-represent-information.html">How efficiently can we represent information? ↗</a>
+</footer>
+</body>
+</html>
