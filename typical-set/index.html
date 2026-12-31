@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://vikrampawar.com/viz/typical-set/">
   <link rel="icon" href="../interval.svg">
   <link rel="stylesheet" href="../site.css">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="typical.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="typical.js?v=3"></script>
 </head>
 <body>
 <script>
@@ -33,11 +33,14 @@
       </div>
       <input id="bias" type="range" value="80" min="0" max="100">
       <div class="row">
-        <label for="n">Number of tosses</label><output for="n" id="length"></output>
+        <label for="n">Tosses (log scale)</label><output for="n" id="length"></output>
       </div>
-      <input id="n" type="range" value="100" min="1" max="1000">
+      <input id="n" type="range" value="2" min="0" max="5" step="any">
       <div class="presets" aria-label="Toss counts">
-        <button data-n="10">10</button><button data-n="100">100</button><button data-n="1000">1,000</button>
+        <button data-n="1">1</button><button data-n="10">10</button>
+        <button data-n="100">100</button><button data-n="500">500</button>
+        <button data-n="1000">1,000</button><button data-n="10000">10,000</button>
+        <button data-n="50000">50,000</button><button data-n="100000">100,000</button>
       </div>
       <div class="row">
         <label for="eps">Tolerance (ε)</label><output for="eps" id="tolerance"></output>
@@ -64,7 +67,8 @@
     </section>
     <aside>
       <h2>Try it</h2>
-      <p>Start with an 80% chance of heads. Increase the number of tosses from 10 to 1,000. The blue peak stays near halfway. The green peak follows the coin’s bias. What happens when the coin is fair?</p>
+      <p>Start with an 80% chance of heads and 500 tosses. Reduce the tolerance from 0.10 to 0.01 bits per toss. How many tosses does it take to bring the share of probability back above 99%?</p>
+      <p>Each fifth of the slider multiplies the number of tosses by ten. Use the arrow keys to adjust it one toss at a time.</p>
     </aside>
   </div>
   <section class="guide">

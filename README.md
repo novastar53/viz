@@ -6,6 +6,8 @@
 
 Change the probability of heads, sequence length and tolerance in bits per toss. The highlighted region contains all head counts whose information per toss differs from the coin’s entropy by at most the tolerance. For each head count, compare its share of all possible sequences with its probability under the chosen bias. The charts use binomial weights calculated from the mode outwards, without random sampling.
 
+The logarithmic slider spans 1 to 100,000 tosses. Use the presets to reproduce the examples or the arrow keys to adjust the length one toss at a time. When several head counts share a pixel, the chart shows the tallest bar in that column. The totals still include every qualifying count.
+
 Use `https://vikrampawar.com/viz/typical-set/?embed=1` for just the controls and charts. In an iframe the explorer automatically uses this layout. It starts and resets at a tolerance of 0.01 bits per toss for the notebook's example. The standalone page keeps its 0.10 default.
 
 ## [Arithmetic coding](https://vikrampawar.com/viz/arithmetic-coding/)

@@ -9,8 +9,8 @@ input{accent-color:var(--teal);width:100%;cursor:pointer;min-width:0;height:23px
 #n{margin-bottom:3px}
 button{background:none;font:inherit;font-size:14px;color:var(--teal);cursor:pointer;border:1px solid #bacac1;border-radius:6px;padding:7px 13px}
 button:hover{background:#e2efe8}
-.presets{margin:0 0 29px}
-.presets button{flex:1}
+.presets{margin:0 0 29px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.presets button,.embedded .presets button{padding:5px 1px;font-size:13px;font-variant-numeric:tabular-nums}
 .presets [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
 #reset{text-decoration:underline;text-underline-offset:3px;border:0;color:var(--muted)}
 #band{font-size:15px;padding-bottom:14px;margin-bottom:15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}
@@ -74,8 +74,12 @@ body.embedded{width:100%;max-width:none;background:transparent}
  .embedded .controls{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:center}
  .embedded .controls .row:nth-of-type(2){grid-area:1/2}
  .embedded #n{grid-area:2/2}
- .embedded .presets{grid-area:3/2}
- .embedded .actions{grid-area:4/2;margin-top:8px}
+ .embedded .presets{grid-area:3/2/5/3}
+ .embedded .actions{grid-area:5/1/6/3;margin-top:8px}
+}
+@media(max-width:300px),(min-width:500px) and (max-width:560px){
+ .embedded .presets{gap:3px}
+ .embedded .presets button{font-size:12px}
 }
 @media(max-width:499px){
  .embedded .controls,.embedded .plots{padding:12px}
