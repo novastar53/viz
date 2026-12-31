@@ -174,5 +174,7 @@ el("reset").onclick = () => {
   for (const e of document.querySelectorAll("input")) e.value = e.defaultValue;
   update();
 };
+// Match the notebook's 100-toss example, including when Reset is pressed.
+if (document.body.classList.contains("embedded")) el("eps").defaultValue = "1";
 update();
 new ResizeObserver(inspect).observe(el("counts"));

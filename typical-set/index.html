@@ -8,10 +8,15 @@
   <link rel="canonical" href="https://vikrampawar.com/viz/typical-set/">
   <link rel="icon" href="../interval.svg">
   <link rel="stylesheet" href="../site.css">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="typical.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="typical.js?v=2"></script>
 </head>
 <body>
+<script>
+  if (window.self !== window.top || new URLSearchParams(location.search).get("embed") === "1") {
+    document.body.classList.add("embedded");
+  }
+</script>
 <nav aria-label="Main">
   <a class="brand" href="../"><img alt="" width="32" height="32" src="../interval.svg">All visualizations</a>
   <a href="https://vikrampawar.com/">Vikram Pawar</a>
